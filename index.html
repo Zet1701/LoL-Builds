@@ -1,88 +1,75 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>LoL Build Advisor</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <div class="wrap">
-
-    <div class="header">
-      <h1>Build Advisor</h1>
-      <p>Modus · Champion · Lane · Gegner → situative Item-Empfehlung mit Begründung.</p>
-    </div>
-
-    <!-- MODUS -->
-    <div class="card">
-      <div class="section-label">Spielmodus</div>
-      <div class="tag-group" id="mode-group">
-        <span class="tag active" data-val="Ranked">Ranked</span>
-        <span class="tag" data-val="Draft Pick">Draft Pick</span>
-        <span class="tag" data-val="Swift Play">Swift Play</span>
-        <span class="tag" data-val="ARAM">ARAM</span>
-      </div>
-    </div>
-
-    <!-- DEIN SETUP -->
-    <div class="card">
-      <div class="section-label">Dein Setup</div>
-      <div class="grid-2">
-        <div class="field-group">
-          <label>Dein Champion</label>
-          <input type="text" id="my-champ" placeholder="z.B. Volibear" autocomplete="off" />
-          <div class="dropdown" id="my-champ-dd"></div>
-        </div>
-        <div class="field-group">
-          <label>Deine Lane / Rolle</label>
-          <select id="my-lane">
-            <option value="">– wählen –</option>
-            <option>Top Lane</option>
-            <option>Jungle</option>
-            <option>Mid Lane</option>
-            <option>Bot Lane (ADC)</option>
-            <option>Support</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <!-- GEGNERTEAM -->
-    <div class="card">
-      <div class="section-label">
-        Gegnerteam
-        <span class="sublabel"> – dein Lane-Gegner wird automatisch markiert</span>
-      </div>
-      <div class="enemy-grid" id="enemy-grid"></div>
-      <p class="hint">Trag so viele ein wie du weißt. Dein direkter Lane-Gegner zählt am meisten.</p>
-    </div>
-
-    <!-- GEGNER ITEMS (Late Game) -->
-    <div class="card">
-      <div class="section-label">
-        Gegner-Items
-        <span class="sublabel"> – optional · für Mid/Late Game Counter-Empfehlungen</span>
-      </div>
-      <div class="enemy-grid" id="item-grid"></div>
-      <p class="hint">Trag Items ein die du bei Gegnern siehst – du kriegst Counter-Empfehlungen. Lass frei wenn noch nichts gebaut.</p>
-    </div>
-
-    <button class="run-btn" onclick="generate()">Build-Empfehlung generieren</button>
-
-    <!-- OUTPUT -->
-    <div class="output" id="output">
-      <div class="section-label">Deine Empfehlung</div>
-      <div id="output-inner"></div>
-    </div>
-
+<div class="wrap">
+  <div class="header">
+    <h1>Build Advisor</h1>
+    <p>Modus · Champion · Lane · Gegner → vollständiger Build mit Coach-Analyse.</p>
   </div>
 
-  <script src="data-champions.js"></script>
-  <script src="data-items.js"></script>
-  <script src="data-builds.js"></script>
-  <script src="autocomplete.js"></script>
-  <script src="engine.js"></script>
-  <script src="app.js"></script>
+  <div class="card">
+    <div class="section-label">Spielmodus</div>
+    <div class="tag-group" id="mode-group">
+      <span class="tag active" data-val="Ranked">Ranked</span>
+      <span class="tag" data-val="Draft Pick">Draft Pick</span>
+      <span class="tag" data-val="Swift Play">Swift Play</span>
+      <span class="tag" data-val="ARAM">ARAM</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Dein Setup</div>
+    <div class="grid-2">
+      <div class="field-group">
+        <label>Dein Champion</label>
+        <input type="text" id="my-champ" placeholder="z.B. Volibear" autocomplete="off"/>
+        <div class="dropdown" id="my-champ-dd"></div>
+      </div>
+      <div class="field-group">
+        <label>Deine Lane / Rolle</label>
+        <select id="my-lane">
+          <option value="">– wählen –</option>
+          <option>Top Lane</option>
+          <option>Jungle</option>
+          <option>Mid Lane</option>
+          <option>Bot Lane (ADC)</option>
+          <option>Support</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Gegnerteam <span class="sublabel">– dein Lane-Gegner wird automatisch markiert</span></div>
+    <div class="enemy-grid" id="enemy-grid"></div>
+    <p class="hint">Trag so viele ein wie du kennst. Dein direkter Lane-Gegner zählt am meisten für Matchup-Empfehlungen.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Gegner-Items <span class="sublabel">– optional · für Mid/Late Game Counter</span></div>
+    <div class="enemy-grid" id="item-grid"></div>
+    <p class="hint">Trag Items ein die du bei Gegnern siehst – du kriegst Counter-Empfehlungen und Warnung falls der Gegner abweichend baut.</p>
+  </div>
+
+  <button class="run-btn" onclick="generate()">Build-Empfehlung generieren</button>
+
+  <div class="output" id="output">
+    <div class="section-label">Deine Empfehlung</div>
+    <div id="output-inner"></div>
+  </div>
+</div>
+
+<script src="data-champions.js"></script>
+<script src="data-items.js"></script>
+<script src="data-builds.js"></script>
+<script src="autocomplete.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

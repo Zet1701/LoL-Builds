@@ -1,11 +1,3 @@
-// Champion Datenbank
-// dmgType: 'physical' | 'magic' | 'mixed'
-// role: array of tags
-// cc: 'none' | 'soft' | 'hard'  (hard = stun/root/knock, soft = slow/silence)
-// mobility: 'low' | 'medium' | 'high'
-// sustained: true = sustained damage, false = burst
-// ranged: true/false
-
 const CHAMPION_DATA = {
   "Aatrox":        { dmgType:"physical", roles:["juggernaut","fighter"], cc:"hard", mobility:"medium", sustained:true,  ranged:false },
   "Ahri":          { dmgType:"magic",    roles:["assassin","mage"],      cc:"hard", mobility:"high",   sustained:false, ranged:true  },
@@ -142,7 +134,10 @@ const CHAMPION_DATA = {
   "Taliyah":       { dmgType:"magic",    roles:["mage"],                 cc:"hard", mobility:"high",   sustained:true,  ranged:true  },
   "Talon":         { dmgType:"physical", roles:["assassin"],             cc:"soft", mobility:"high",   sustained:false, ranged:false },
   "Taric":         { dmgType:"magic",    roles:["tank","support"],       cc:"hard", mobility:"low",    sustained:false, ranged:false },
-  "Teemo":         { dmgType:"magic",    roles:["marksman","mage"],      cc:"soft", mobility:"medium", sustained:true,  ranged:true  },
+  "Teemo":         { dmgType:"magic",    roles:["marksman","mage"],      cc:"soft", mobility:"medium", sustained:true,  ranged:true,
+                     likely_builds: ["Nashor's Tooth","Shadowflame","Rabadon's Deathcap","Void Staff","Zhonya's Hourglass"],
+                     alt_build_tank: ["Sunfire Aegis","Jak'Sho","Thornmail"],
+                     alt_build_onhit: ["Nashor's Tooth","Wit's End","Blade of the Ruined King","Guinsoo's Rageblade"] },
   "Thresh":        { dmgType:"magic",    roles:["tank","support"],       cc:"hard", mobility:"medium", sustained:false, ranged:false },
   "Tristana":      { dmgType:"physical", roles:["marksman","assassin"],  cc:"hard", mobility:"high",   sustained:true,  ranged:true  },
   "Trundle":       { dmgType:"physical", roles:["fighter","tank"],       cc:"hard", mobility:"medium", sustained:true,  ranged:false },
@@ -160,7 +155,10 @@ const CHAMPION_DATA = {
   "Viego":         { dmgType:"physical", roles:["assassin","fighter"],   cc:"hard", mobility:"high",   sustained:true,  ranged:false },
   "Viktor":        { dmgType:"magic",    roles:["mage"],                 cc:"hard", mobility:"low",    sustained:true,  ranged:true  },
   "Vladimir":      { dmgType:"magic",    roles:["mage","fighter"],       cc:"soft", mobility:"medium", sustained:true,  ranged:true  },
-  "Volibear":      { dmgType:"mixed",    roles:["fighter","tank"],       cc:"hard", mobility:"medium", sustained:true,  ranged:false },
+  "Volibear":      { dmgType:"mixed",    roles:["fighter","tank"],       cc:"hard", mobility:"medium", sustained:true,  ranged:false,
+                     likely_builds: ["Sunfire Aegis","Sterak's Gage","Titanic Hydra"],
+                     alt_build_tank: ["Jak'Sho","Warmog's Armor","Gargoyle Stoneplate"],
+                     alt_build_ap: ["Riftmaker","Nashor's Tooth","Rabadon's Deathcap"] },
   "Warwick":       { dmgType:"mixed",    roles:["fighter","tank"],       cc:"hard", mobility:"medium", sustained:true,  ranged:false },
   "Wukong":        { dmgType:"physical", roles:["fighter","tank"],       cc:"hard", mobility:"medium", sustained:false, ranged:false },
   "Xayah":         { dmgType:"physical", roles:["marksman"],             cc:"hard", mobility:"medium", sustained:true,  ranged:true  },
@@ -180,5 +178,4 @@ const CHAMPION_DATA = {
   "Zoe":           { dmgType:"magic",    roles:["mage","assassin"],      cc:"hard", mobility:"high",   sustained:false, ranged:true  },
   "Zyra":          { dmgType:"magic",    roles:["mage","support"],       cc:"hard", mobility:"low",    sustained:true,  ranged:true  }
 };
-
 const CHAMPION_NAMES = Object.keys(CHAMPION_DATA);
